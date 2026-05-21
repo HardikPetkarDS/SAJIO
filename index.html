@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAJIO LUXE | Premium Fashion, Styles & Dynamic Deals</title>
+  <meta name="description" content="Discover SAJIO LUXE - an elevated fashion shopping experience featuring curated global brands, premium handloom indie collections, and the best discount prices with instant coupon savings.">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Premium Header Nav -->
+  <header class="main-header" id="main-header">
+    <div class="header-container">
+      <!-- Brand Logo -->
+      <div class="logo-area" id="btn-logo">
+        <span class="logo-luxe">SAJIO</span>
+        <span class="logo-sub">LUXE</span>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="nav-categories" id="nav-categories">
+        <button class="nav-link active" data-category="all" id="nav-btn-all">All Collections</button>
+        <button class="nav-link" data-category="men" id="nav-btn-men">Men</button>
+        <button class="nav-link" data-category="women" id="nav-btn-women">Women</button>
+        <button class="nav-link" data-category="kids" id="nav-btn-kids">Kids</button>
+        <button class="nav-link" data-category="indie" id="nav-btn-indie">Indie Handloom</button>
+        <button class="nav-link" data-category="home" id="nav-btn-home">Home & Living</button>
+      </nav>
+
+      <!-- Search & Interaction Panel -->
+      <div class="header-actions">
+        <div class="search-bar-wrapper">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search brands, styles, accessories..." autocomplete="off">
+          <button class="search-clear-btn" id="search-clear" style="display: none;">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <button class="action-btn" id="btn-wishlist" title="View Wishlist">
+          <i data-lucide="heart"></i>
+          <span class="badge" id="wishlist-badge" style="display: none;">0</span>
+        </button>
+
+        <button class="action-btn bag-btn" id="btn-bag" title="View Shopping Bag">
+          <i data-lucide="shopping-bag"></i>
+          <span class="badge" id="bag-badge" style="display: none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic View Container -->
+  <main class="main-content" id="main-content">
+    
+    <!-- HOMEPAGE VIEW -->
+    <section class="view-section" id="view-homepage">
+      <!-- Hero Promotional Carousel -->
+      <div class="hero-carousel-container" id="hero-carousel">
+        <div class="carousel-track" id="carousel-track">
+          <!-- Banners dynamically rendered via JS -->
+        </div>
+        <button class="carousel-control prev" id="carousel-prev" aria-label="Previous Slide">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <button class="carousel-control next" id="carousel-next" aria-label="Next Slide">
+          <i data-lucide="chevron-right"></i>
+        </button>
+        <div class="carousel-indicators" id="carousel-indicators"></div>
+      </div>
+
+      <!-- Quick Collections Grid -->
+      <section class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Shop By Curated Lookbooks</h2>
+          <p class="section-subtitle">Stunning high-fashion essentials handpicked for your lifestyle</p>
+        </div>
+        <div class="curated-grid" id="curated-grid">
+          <!-- Dynamic card blocks -->
+        </div>
+      </section>
+
+      <!-- Hot Brand Deals Carousel / Banner -->
+      <section class="section-container brand-deal-section">
+        <div class="brand-deal-banner">
+          <div class="brand-deal-overlay"></div>
+          <div class="brand-deal-content">
+            <span class="deal-tag">LIMITED SPECIAL OFFER</span>
+            <h2 class="deal-title">SAJIO MANIA SPECIALS</h2>
+            <p class="deal-desc">Grab additional 20% off using coupon <strong class="glow-text">SAJIOMANIA</strong> at checkout! Max savings up to ₹500.</p>
+            <button class="btn-primary" id="btn-explore-deals">Explore Catalog</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trending Section -->
+      <section class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Trending Styles</h2>
+          <p class="section-subtitle">Premium styles making headlines right now</p>
+        </div>
+        <div class="products-showcase-grid" id="homepage-trending-grid">
+          <!-- Top trending product cards dynamically rendered here -->
+        </div>
+      </section>
+    </section>
+
+    <!-- CATALOG FILTER & LISTING VIEW (PLP) -->
+    <section class="view-section" id="view-catalog" style="display: none;">
+      <div class="catalog-layout">
+        
+        <!-- Sidebar Filter Panel -->
+        <aside class="sidebar-filters" id="sidebar-filters">
+          <div class="filter-header">
+            <h3 class="filter-title-main">Filters</h3>
+            <button class="btn-text" id="btn-clear-filters">Clear All</button>
+          </div>
+
+          <!-- Category Filter Section -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Gender & Department</h4>
+            <div class="filter-options" id="filter-options-department">
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="department" value="men" class="filter-checkbox">
+                <span>Men</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="department" value="women" class="filter-checkbox">
+                <span>Women</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="department" value="kids" class="filter-checkbox">
+                <span>Kids</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="department" value="indie" class="filter-checkbox">
+                <span>Indie Handloom</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Brand Filter Section -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Premium Brands</h4>
+            <div class="filter-options" id="filter-options-brand">
+              <!-- Dynamically populated from JS -->
+            </div>
+          </div>
+
+          <!-- Price Filter Section -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Price Range</h4>
+            <div class="price-range-inputs">
+              <div class="price-input-box">
+                <span>Min ₹</span>
+                <input type="number" id="price-min" placeholder="0" min="0">
+              </div>
+              <div class="price-input-box">
+                <span>Max ₹</span>
+                <input type="number" id="price-max" placeholder="9999" min="0">
+              </div>
+            </div>
+          </div>
+
+          <!-- Discount Filter Section -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Minimum Discount</h4>
+            <div class="filter-options" id="filter-options-discount">
+              <label class="filter-radio-label">
+                <input type="radio" name="discount" value="0" checked class="filter-radio">
+                <span>All Products</span>
+              </label>
+              <label class="filter-radio-label">
+                <input type="radio" name="discount" value="30" class="filter-radio">
+                <span>30% Off & Above</span>
+              </label>
+              <label class="filter-radio-label">
+                <input type="radio" name="discount" value="50" class="filter-radio">
+                <span>50% Off & Above</span>
+              </label>
+              <label class="filter-radio-label">
+                <input type="radio" name="discount" value="70" class="filter-radio">
+                <span>70% Off & Above</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Product List Area -->
+        <div class="catalog-main">
+          <div class="catalog-toolbar">
+            <div class="results-count" id="results-count">Showing 0 products</div>
+            
+            <!-- Sorting Dropdown -->
+            <div class="sort-selector">
+              <label for="sort-select">Sort By:</label>
+              <select id="sort-select" class="sort-dropdown">
+                <option value="relevance">Relevance</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="discount">Highest Discount</option>
+                <option value="rating">Customer Rating</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Filter Pill Badges -->
+          <div class="active-filter-pills" id="active-filter-pills"></div>
+
+          <!-- Products Card Grid -->
+          <div class="products-grid" id="catalog-products-grid">
+            <!-- Dynamic product cards rendered here -->
+          </div>
+
+          <!-- Empty Catalog Alert -->
+          <div class="empty-catalog-state" id="empty-catalog-state" style="display: none;">
+            <i data-lucide="package-open" class="empty-icon"></i>
+            <h3>No Styles Match Your Criteria</h3>
+            <p>Try resetting or clearing your filters to explore our exclusive fashion collection.</p>
+            <button class="btn-primary" id="btn-reset-filters-empty">Reset Filters</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PRODUCT DETAILS MODAL (PDP) -->
+  <div class="modal-overlay" id="pdp-modal" style="display: none;">
+    <div class="modal-container pdp-modal-content">
+      <button class="modal-close" id="pdp-close" aria-label="Close details">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="pdp-layout">
+        <!-- Image Gallery Area -->
+        <div class="pdp-gallery">
+          <div class="pdp-main-image-container">
+            <img src="" alt="Main product view" id="pdp-main-img">
+            <span class="pdp-badge-discount" id="pdp-badge-discount">50% OFF</span>
+          </div>
+          <div class="pdp-thumbnails" id="pdp-thumbnails">
+            <!-- Render small clickable variations dynamically -->
+          </div>
+        </div>
+
+        <!-- Product Purchase Information -->
+        <div class="pdp-info">
+          <div class="pdp-brand-name" id="pdp-brand">Brand Name</div>
+          <h1 class="pdp-title" id="pdp-title">Premium Apparel Title</h1>
+          
+          <!-- Rating block -->
+          <div class="pdp-rating-block">
+            <div class="rating-stars" id="pdp-stars"></div>
+            <span class="rating-count" id="pdp-rating-count">(124 ratings)</span>
+          </div>
+
+          <!-- Pricing block -->
+          <div class="pdp-price-section">
+            <div class="pdp-prices">
+              <span class="pdp-selling-price" id="pdp-price">₹1,249</span>
+              <span class="pdp-original-mrp" id="pdp-mrp">MRP ₹2,499</span>
+              <span class="pdp-discount-percent" id="pdp-discount-tag">(50% OFF)</span>
+            </div>
+            <div class="pdp-tax-info">Price inclusive of all taxes</div>
+          </div>
+
+          <!-- Size Selector Section -->
+          <div class="pdp-size-section">
+            <div class="pdp-size-header">
+              <span>Select Size</span>
+              <button class="btn-text size-chart-btn" id="btn-size-chart">Size Chart</button>
+            </div>
+            <div class="size-options-grid" id="pdp-sizes-container">
+              <!-- Render sizes (S, M, L, XL, XXL) as selectable boxes -->
+            </div>
+            <div class="pdp-error-message" id="pdp-size-error" style="display: none;">Please select a size before adding to Bag.</div>
+          </div>
+
+          <!-- Clickable Coupon Offer Section -->
+          <div class="pdp-coupons-section">
+            <h3 class="coupons-title">
+              <i data-lucide="ticket-percent"></i>
+              Applicable Offers & Coupons
+            </h3>
+            <div class="coupons-slider" id="pdp-coupons-slider">
+              <!-- Coupons cards which auto-apply on click! -->
+            </div>
+            <div class="pdp-coupon-alert" id="pdp-coupon-alert" style="display: none;"></div>
+          </div>
+
+          <!-- Buy Action buttons -->
+          <div class="pdp-actions-row">
+            <button class="btn-primary pdp-btn-bag" id="pdp-add-to-bag">
+              <i data-lucide="shopping-bag"></i>
+              <span>ADD TO BAG</span>
+            </button>
+            <button class="btn-secondary pdp-btn-wish" id="pdp-add-to-wishlist">
+              <i data-lucide="heart"></i>
+              <span>SAVE TO WISHLIST</span>
+            </button>
+          </div>
+
+          <!-- Product Details Tabs / Accordions -->
+          <div class="pdp-details-accordion">
+            <div class="accordion-item active">
+              <button class="accordion-header">
+                <span>Product Specifications</span>
+                <i data-lucide="chevron-down" class="accordion-arrow"></i>
+              </button>
+              <div class="accordion-panel" id="pdp-specs">
+                <!-- Dynamically filled -->
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span>Easy Returns & Exchange Policy</span>
+                <i data-lucide="chevron-down" class="accordion-arrow"></i>
+              </button>
+              <div class="accordion-panel">
+                <p>Easy 15-day return and exchange policy. Items must be unworn, unwashed, and returned with original tags intact.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPPING BAG SLIDING DRAWER -->
+  <div class="drawer-overlay" id="bag-drawer" style="display: none;">
+    <div class="drawer-panel bag-drawer-content">
+      <div class="drawer-header">
+        <h2 class="drawer-title">
+          <i data-lucide="shopping-bag"></i>
+          Shopping Bag (<span id="bag-count-title">0</span>)
+        </h2>
+        <button class="drawer-close" id="bag-close" aria-label="Close bag drawer">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <!-- Drawer scrollable container -->
+      <div class="drawer-scrollable" id="bag-items-container">
+        <!-- Render bag items dynamically -->
+      </div>
+
+      <!-- Drawer footer with Pricing Summary & Coupon Entry -->
+      <div class="drawer-footer" id="bag-footer">
+        
+        <!-- Coupon applying entry -->
+        <div class="bag-coupon-section">
+          <div class="coupon-field-row">
+            <input type="text" id="bag-coupon-input" placeholder="Enter coupon code (e.g. SAJIOMANIA)" autocomplete="off">
+            <button class="btn-primary" id="btn-apply-coupon">Apply</button>
+          </div>
+          <div class="coupon-status-msg" id="coupon-status-msg" style="display: none;">Coupon applied!</div>
+          <div class="suggested-coupons" id="bag-suggested-coupons">
+            <!-- Active coupon quick buttons -->
+          </div>
+        </div>
+
+        <!-- Detailed Invoice Calculations -->
+        <div class="invoice-box">
+          <div class="invoice-line">
+            <span>Bag Total (MRP)</span>
+            <span id="invoice-mrp">₹0</span>
+          </div>
+          <div class="invoice-line discount-line">
+            <span>Bag Discount (Product promotions)</span>
+            <span id="invoice-discount">-₹0</span>
+          </div>
+          <div class="invoice-line coupon-line" id="invoice-coupon-row" style="display: none;">
+            <span id="invoice-coupon-label">Coupon Discount (Code: )</span>
+            <span id="invoice-coupon">-₹0</span>
+          </div>
+          <div class="invoice-line">
+            <span>Delivery Fee</span>
+            <span id="invoice-delivery">Free</span>
+          </div>
+          <div class="invoice-divider"></div>
+          <div class="invoice-line total-line">
+            <span>Total Payable</span>
+            <span id="invoice-total">₹0</span>
+          </div>
+          <div class="total-savings-banner" id="invoice-savings-banner">
+            <i data-lucide="sparkles"></i>
+            <span>You are saving ₹<strong id="invoice-savings-val">0</strong> on this order!</span>
+          </div>
+        </div>
+
+        <!-- Place Order Button -->
+        <button class="btn-primary btn-checkout-action" id="btn-place-order">
+          <span>PLACE ORDER</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Empty Bag State -->
+      <div class="empty-bag-state" id="empty-bag-state" style="display: none;">
+        <i data-lucide="shopping-cart" class="empty-cart-icon"></i>
+        <h3>Your Shopping Bag is Empty</h3>
+        <p>Explore high-fashion collections, premium accessories, and save big on discount prices!</p>
+        <button class="btn-primary" id="btn-bag-explore">Shop Now</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL FLOW -->
+  <div class="modal-overlay" id="checkout-modal" style="display: none;">
+    <div class="modal-container checkout-modal-content">
+      <button class="modal-close" id="checkout-close" aria-label="Close checkout">
+        <i data-lucide="x"></i>
+      </button>
+
+      <h2 class="checkout-title">Luxe Secure Checkout</h2>
+      
+      <!-- Checkout Progress Bar -->
+      <div class="checkout-steps">
+        <div class="step active" id="step-node-address">1. Delivery Address</div>
+        <div class="step-line"></div>
+        <div class="step" id="step-node-payment">2. Secure Payment</div>
+      </div>
+
+      <!-- STEP 1: Address Details Panel -->
+      <div class="checkout-panel-content" id="panel-address">
+        <form class="checkout-form" id="form-address" onsubmit="event.preventDefault();">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="addr-name">Full Name *</label>
+              <input type="text" id="addr-name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="addr-phone">Mobile Number *</label>
+              <input type="tel" id="addr-phone" placeholder="9876543210" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="addr-street">Street Address & House No. *</label>
+            <input type="text" id="addr-street" placeholder="Flat No. 402, Oakwood Towers, MG Road" required>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label for="addr-pincode">Pincode *</label>
+              <input type="text" id="addr-pincode" placeholder="400001" required>
+            </div>
+            <div class="form-group">
+              <label for="addr-city">City *</label>
+              <input type="text" id="addr-city" placeholder="Mumbai" required>
+            </div>
+            <div class="form-group">
+              <label for="addr-state">State *</label>
+              <input type="text" id="addr-state" placeholder="Maharashtra" required>
+            </div>
+          </div>
+          <div class="checkout-form-actions">
+            <button type="submit" class="btn-primary" id="btn-next-payment">
+              <span>CONTINUE TO PAYMENT</span>
+              <i data-lucide="credit-card"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP 2: Secure Payment Panel -->
+      <div class="checkout-panel-content" id="panel-payment" style="display: none;">
+        <div class="payment-layout">
+          <!-- Payment Options Selectors -->
+          <div class="payment-tabs">
+            <button class="payment-tab active" data-method="card" id="pay-tab-card">
+              <i data-lucide="credit-card"></i>
+              <span>Credit / Debit Card</span>
+            </button>
+            <button class="payment-tab" data-method="upi" id="pay-tab-upi">
+              <i data-lucide="smartphone"></i>
+              <span>UPI (PhonePe, GPay, Paytm)</span>
+            </button>
+            <button class="payment-tab" data-method="cod" id="pay-tab-cod">
+              <i data-lucide="banknote"></i>
+              <span>Cash on Delivery (COD)</span>
+            </button>
+          </div>
+
+          <!-- Method Card Form Details -->
+          <div class="payment-method-details" id="pay-details-card">
+            
+            <!-- Beautiful Visual Card Graphic -->
+            <div class="credit-card-preview">
+              <div class="cc-bg-pattern"></div>
+              <div class="cc-chip"></div>
+              <div class="cc-number" id="cc-preview-number">•••• •••• •••• ••••</div>
+              <div class="cc-row">
+                <div class="cc-holder" id="cc-preview-name">CARD HOLDER</div>
+                <div class="cc-expiry" id="cc-preview-exp">MM/YY</div>
+              </div>
+            </div>
+
+            <form class="checkout-form" id="form-payment-card" onsubmit="event.preventDefault();">
+              <div class="form-group">
+                <label for="card-num">Card Number *</label>
+                <input type="text" id="card-num" placeholder="4111 2222 3333 4444" maxlength="19" required>
+              </div>
+              <div class="form-group">
+                <label for="card-name">Name on Card *</label>
+                <input type="text" id="card-name" placeholder="John Doe" required>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="card-expiry">Expiry Date *</label>
+                  <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="form-group">
+                  <label for="card-cvv">CVV *</label>
+                  <input type="password" id="card-cvv" placeholder="•••" maxlength="3" required>
+                </div>
+              </div>
+              
+              <div class="checkout-payment-summary">
+                <span>Final Payable Amount:</span>
+                <strong id="checkout-final-amount">₹0</strong>
+              </div>
+
+              <div class="checkout-form-actions">
+                <button type="button" class="btn-secondary" id="btn-back-address">
+                  <i data-lucide="chevron-left"></i>
+                  <span>BACK TO ADDRESS</span>
+                </button>
+                <button type="submit" class="btn-primary pay-now-btn" id="btn-submit-payment">
+                  <i data-lucide="lock"></i>
+                  <span>SECURELY PAY NOW</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Method UPI Form Details -->
+          <div class="payment-method-details" id="pay-details-upi" style="display: none;">
+            <div class="upi-box">
+              <i data-lucide="qr-code" class="upi-icon-large"></i>
+              <p class="upi-text">Enter your UPI ID to receive a secure checkout request on your mobile device</p>
+              
+              <div class="form-group upi-input-group">
+                <label for="upi-id">UPI Address *</label>
+                <input type="text" id="upi-id" placeholder="username@upi">
+              </div>
+              <div class="checkout-payment-summary">
+                <span>Final Payable Amount:</span>
+                <strong id="checkout-final-upi">₹0</strong>
+              </div>
+              <div class="checkout-form-actions">
+                <button type="button" class="btn-secondary" id="btn-back-address-upi">BACK</button>
+                <button type="button" class="btn-primary pay-now-btn" id="btn-submit-upi">
+                  <span>SEND PAYMENT REQUEST</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Method COD Form Details -->
+          <div class="payment-method-details" id="pay-details-cod" style="display: none;">
+            <div class="cod-box">
+              <i data-lucide="banknote" class="cod-icon-large"></i>
+              <h3 class="cod-subtitle">Pay securely in cash upon arrival</h3>
+              <p class="cod-text">An additional convenience fee of ₹0 applies. Delivery representatives accept credit cards, cash, and digital UPI scans upon receipt.</p>
+              
+              <div class="checkout-payment-summary">
+                <span>Final Payable Amount:</span>
+                <strong id="checkout-final-cod">₹0</strong>
+              </div>
+              <div class="checkout-form-actions">
+                <button type="button" class="btn-secondary" id="btn-back-address-cod">BACK</button>
+                <button type="button" class="btn-primary pay-now-btn" id="btn-submit-cod">
+                  <span>CONFIRM ORDER</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS MODAL CELEBRATION -->
+  <div class="modal-overlay" id="success-modal" style="display: none;">
+    <div class="modal-container success-modal-content">
+      <div class="success-icon-badge">
+        <i data-lucide="check"></i>
+      </div>
+      <h2 class="success-title">Order Placed Successfully!</h2>
+      <p class="success-p">Thank you for shopping with SAJIO LUXE! Your high-fashion selection is secured and being packaged with care.</p>
+      
+      <div class="success-invoice-box">
+        <div class="succ-line">
+          <span>Order ID:</span>
+          <strong id="succ-order-id">SAJLUX-783292</strong>
+        </div>
+        <div class="succ-line">
+          <span>Items Ordered:</span>
+          <span id="succ-order-count">2 Items</span>
+        </div>
+        <div class="succ-line">
+          <span>Delivery Speed:</span>
+          <strong class="highlight-green">Free Express Delivery</strong>
+        </div>
+        <div class="succ-line">
+          <span>Estimated Delivery:</span>
+          <span id="succ-order-date">Friday, May 24th, 2026</span>
+        </div>
+        <div class="succ-divider"></div>
+        <div class="succ-line final-succ-line">
+          <span>Amount Paid:</span>
+          <span id="succ-order-total">₹1,999</span>
+        </div>
+      </div>
+
+      <button class="btn-primary btn-success-dismiss" id="btn-success-dismiss">
+        <span>CONTINUE SHOPPING</span>
+        <i data-lucide="arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Size Chart Modal -->
+  <div class="modal-overlay" id="size-chart-modal" style="display: none;">
+    <div class="modal-container size-chart-content">
+      <button class="modal-close" id="size-chart-close">
+        <i data-lucide="x"></i>
+      </button>
+      <h2>Standard Sizing Chart</h2>
+      <p class="chart-subtitle">Measurements shown in inches. Standard luxury styling cuts apply.</p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Brand Size</th>
+              <th>Chest</th>
+              <th>Front Length</th>
+              <th>Across Shoulder</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>S</td>
+              <td>38 in</td>
+              <td>27.5 in</td>
+              <td>17.5 in</td>
+            </tr>
+            <tr>
+              <td>M</td>
+              <td>40 in</td>
+              <td>28.0 in</td>
+              <td>18.0 in</td>
+            </tr>
+            <tr>
+              <td>L</td>
+              <td>42 in</td>
+              <td>29.0 in</td>
+              <td>18.5 in</td>
+            </tr>
+            <tr>
+              <td>XL</td>
+              <td>44 in</td>
+              <td>29.5 in</td>
+              <td>19.0 in</td>
+            </tr>
+            <tr>
+              <td>XXL</td>
+              <td>46 in</td>
+              <td>30.5 in</td>
+              <td>20.0 in</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
